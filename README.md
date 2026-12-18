@@ -16,26 +16,22 @@ brew tap geongeorge/tap
 
 3 finger tap → middleclick utility for macOS.
 
-**Installation:**
+Install and start the background service with Homebrew.
+
 ```bash
 brew install geongeorge/tap/threefingers
+brew services start threefingers
 ```
 
-**Setup:**
+Enable **threefingers** in **System Settings → Privacy & Security → Accessibility**.
+Then run `brew services restart threefingers`. Try a three-finger tap on a browser link.
+
+If gestures stop working after an upgrade, follow the [Accessibility troubleshooting steps](https://github.com/geongeorge/threefingers#homebrew-says-started-but-gestures-do-nothing).
+
+To check startup messages, run the following command.
+
 ```bash
-# Grant accessibility permissions (follow prompts)
-threefingers
-
-# Start as service
-brew services start geongeorge/tap/threefingers
-```
-
-**Usage:**
-After installation and setup, simply perform a 3-finger tap on your trackpad to simulate a middle-click.
-
-**Logs:**
-```bash
-tail -f $(brew --prefix)/var/log/threefingers.log
+tail -n 8 "$(brew --prefix)/var/log/threefingers.error.log"
 ```
 
 ## Updating Formulas
